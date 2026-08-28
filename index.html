@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Mulearn - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Pastel Aquatic Palette */
+            --bg-color: #f0f8f8; /* Softest aqua white */
+            --bg-alt: #e0f2f1; /* Soft seafoam */
+            --surface: #ffffff;
+            --text-dark: #1a2c33; /* Dark slate */
+            --text-light: #4a6773;
+            --accent-teal: #4db6ac;
+            --accent-blue: #81d4fa;
+            --accent-sand: #e6e0d4;
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background-color: var(--accent-teal);
+            border-radius: 2px;
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-teal);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: #26a69a;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--bg-alt);
+            color: var(--accent-teal);
+        }
+
+        /* Layout */
+        section {
+            padding: 6rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-alt {
+            max-width: 100%;
+            background-color: var(--bg-alt);
+        }
+
+        .section-alt-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .portrait-container {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(77, 182, 172, 0.3);
+        }
+
+        .portrait-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--surface);
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--accent-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--accent-teal);
+            color: white;
+            border-radius: 30px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(77, 182, 172, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #3d9b92;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(77, 182, 172, 0.5);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-teal);
+            border: 2px solid var(--accent-teal);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--accent-teal);
+            color: white;
+            box-shadow: 0 4px 15px rgba(77, 182, 172, 0.3);
+        }
+
+        /* Wave Dividers */
+        .wave-bottom, .wave-top {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        
+        .wave-bottom {
+            bottom: 0;
+        }
+        
+        .wave-top {
+            top: 0;
+            transform: rotate(180deg);
+        }
+
+        .wave-bottom svg, .wave-top svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 60px;
+        }
+
+        .wave-bottom .shape-fill, .wave-top .shape-fill {
+            fill: var(--bg-alt);
+        }
+        
+        .hero .wave-bottom .shape-fill {
+            fill: var(--surface);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(77, 182, 172, 0.1);
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(77, 182, 172, 0.1);
+        }
+
+        /* Education */
+        .education-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        
+        .ed-icon {
+            background-color: var(--bg-alt);
+            color: var(--accent-teal);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .skill-group h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: var(--accent-teal);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            background-color: var(--bg-alt);
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(77, 182, 172, 0.2);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card .tag {
+            background-color: var(--bg-color);
+            margin-bottom: 1rem;
+        }
+
+        .project-links {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--accent-teal);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--surface);
+            border: 3px solid var(--accent-teal);
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: var(--accent-teal);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer / Contact */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            background: var(--surface);
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .contact-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(77, 182, 172, 0.15);
+            border-color: var(--accent-teal);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--bg-alt);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .skills-container { grid-template-columns: 1fr; }
+            .nav-container { gap: 0.5rem; padding: 0 1rem; justify-content: space-around; }
+            .nav-link { font-size: 0.8rem; padding: 0.4rem 0.6rem; }
+            section { padding: 4rem 1.5rem; }
+            .education-card { flex-direction: column; text-align: center; align-items: center; }
+            .timeline { padding-left: 1.5rem; }
+            .timeline-item::before { left: -1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#achievements" class="nav-link">Achievements</a>
+            <a href="#extracurricular" class="nav-link">Extracurricular</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-in">
+            <div class="portrait-container">
+                <img src="portrait.jpg" alt="John Mulearn Portrait">
+            </div>
+            <h1>Hi, I'm John Mulearn</h1>
+            <p class="tagline">Electronics Student | Building Cool Robots</p>
+            <p class="location">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Kochi, Kerala, India
+            </p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+        
+        <div class="wave-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <div style="background-color: var(--surface);">
+        <section id="about" class="fade-in">
+            <h2>About Me</h2>
+            <div class="card">
+                <p>I'm a first-year Electronics and Communication student who loves tinkering with circuits and building small robots in my hostel room. When I'm not soldering something, I'm usually sketching UI designs for apps I'll probably never finish.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Education Section -->
+    <section class="section-alt" id="education">
+        <div class="section-alt-inner fade-in">
+            <h2>Education</h2>
+            <div class="card education-card">
+                <div class="ed-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                </div>
+                <div>
+                    <h3>Kochi Institute of Technology</h3>
+                    <p class="meta">B.Tech in Electronics and Communication Engineering | 2025–2029</p>
+                    <p style="margin-bottom: 0;"><strong>CGPA:</strong> 76%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="fade-in">
+        <h2>Skills</h2>
+        <div class="skills-container">
+            <div class="skill-group card">
+                <h3>Technical Skills</h3>
+                <div class="skill-tags">
+                    <span class="tag">Arduino</span>
+                    <span class="tag">C</span>
+                    <span class="tag">MATLAB</span>
+                    <span class="tag">Figma</span>
+                    <span class="tag">Basic PCB Design</span>
+                </div>
+            </div>
+            <div class="skill-group card">
+                <h3>Soft Skills</h3>
+                <div class="skill-tags">
+                    <span class="tag">Sketching</span>
+                    <span class="tag">Storytelling</span>
+                    <span class="tag">Time management</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section-alt" id="projects">
+        <div class="section-alt-inner fade-in">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1 -->
+                <div class="card project-card">
+                    <h3>Line-Following Delivery Bot</h3>
+                    <div class="skill-tags" style="margin-bottom: 1rem;">
+                        <span class="tag">Arduino</span>
+                        <span class="tag">IR Sensors</span>
+                        <span class="tag">C</span>
+                    </div>
+                    <p>A small robot that follows a taped path to deliver snacks around the hostel corridor, built for a departmental fest.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/johnmulearn/delivery-bot" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 5px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card project-card">
+                    <h3>Minimalist Recipe App UI</h3>
+                    <div class="skill-tags" style="margin-bottom: 1rem;">
+                        <span class="tag">Figma</span>
+                    </div>
+                    <p>A UI/UX case study redesigning a cluttered recipe app into a clean, minimal browsing experience.</p>
+                    <div class="project-links">
+                        <a href="https://behance.net/johnmulearn/recipe-app" target="_blank" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 5px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="fade-in">
+        <h2>Experience</h2>
+        <div class="card">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Volunteer, Hardware Team</h3>
+                    <p class="meta">GreenSpark Robotics Club | Aug 2026 – Present</p>
+                    <p>Assist senior members with assembling and testing robot prototypes for inter-college competitions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section-alt" id="achievements">
+        <div class="section-alt-inner fade-in">
+            <h2>Achievements & Certifications</h2>
+            <div class="timeline" style="padding-left: 0; border: none;">
+                
+                <div class="card timeline-item" style="border-left: 4px solid var(--accent-teal);">
+                    <h3 style="margin-bottom: 0.2rem;">2nd Place – Departmental Robotics Fest</h3>
+                    <p class="meta">Kochi Institute of Technology | April 2026</p>
+                </div>
+                
+                <div class="card timeline-item" style="border-left: 4px solid var(--accent-teal);">
+                    <h3 style="margin-bottom: 0.2rem;">Introduction to Embedded Systems</h3>
+                    <p class="meta">NPTEL | December 2025</p>
+                    <a href="https://nptel.ac.in/verify/xxxxxx" target="_blank" style="font-size: 0.9rem; font-weight: 500;">
+                        Verify Certificate 
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Extracurricular Section -->
+    <section id="extracurricular" class="fade-in">
+        <h2>Extracurricular</h2>
+        <div class="card">
+            <h3>Volunteer</h3>
+            <p class="meta">College Cultural Fest Committee</p>
+            <p>Helped design posters and manage the sign-up desk for a 2-day inter-college cultural fest.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-alt contact-section" id="contact">
+        <div class="section-alt-inner fade-in">
+            <h2>Get In Touch</h2>
+            <p style="font-size: 1.1rem;">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.</p>
+            
+            <div class="contact-links">
+                <a href="mailto:john.mulearn@gmail.com" class="contact-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    john.mulearn@gmail.com
+                </a>
+                <a href="tel:+919123456789" class="contact-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    +91 9123456789
+                </a>
+                <a href="https://linkedin.com/in/johnmulearn" target="_blank" class="contact-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/johnmulearn" target="_blank" class="contact-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 John Mulearn. Built with a passion for robotics and design.</p>
+    </footer>
+
+    <!-- JavaScript for Animations and Nav Highlighting -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Intersection Observer for fade-in elements
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+            
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Active Nav Link highlighting on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Adjusted offset for sticky navbar
+                    if (pageYOffset >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
